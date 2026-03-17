@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iron Flame (Chama de Ferro) - O Empyriano</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #3a0b0b 0%, #5a1a1a 100%);
+            color: #ffd5d5;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Cabeçalho */
+        header {
+            text-align: center;
+            padding: 60px 20px;
+            background: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.8)), url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100"><rect width="100" height="100" fill="%238b0000"/><circle cx="50" cy="30" r="15" fill="%23ff6b6b" opacity="0.3"/><circle cx="30" cy="60" r="10" fill="%23ff4500" opacity="0.3"/><circle cx="70" cy="70" r="12" fill="%23ff8c00" opacity="0.3"/></svg>');
+            background-size: cover;
+            border-bottom: 3px solid #ff4500;
+            border-radius: 0 0 50px 50px;
+            margin-bottom: 40px;
+        }
+
+        header h1 {
+            font-size: 4em;
+            text-shadow: 0 0 20px #ff4500, 0 0 40px #ff0000;
+            color: #ff6b6b;
+            letter-spacing: 5px;
+        }
+
+        header .subtitulo {
+            font-size: 1.8em;
+            color: #ffa07a;
+            font-style: italic;
+            margin-top: 10px;
+        }
+
+        header .serie {
+            font-size: 1.2em;
+            color: #ffd5d5;
+            margin-top: 15px;
+        }
+
+        /* Navegação */
+        nav {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: #ffa07a;
+            text-decoration: none;
+            font-size: 1.1em;
+            padding: 10px 20px;
+            border: 2px solid #ff4500;
+            border-radius: 30px;
+            transition: all 0.3s ease;
+            background: rgba(0,0,0,0.3);
+        }
+
+        nav a:hover {
+            background: #ff4500;
+            color: #1a0b2e;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 20px rgba(255, 69, 0, 0.4);
+        }
+
+        .btn-voltar {
+            display: inline-block;
+            margin: 20px 0;
+            padding: 12px 30px;
+            background: transparent;
+            border: 2px solid #ffa07a;
+            color: #ffa07a;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .btn-voltar:hover {
+            background: #ffa07a;
+            color: #3a0b0b;
+        }
+
+        /* Capa do Livro */
+        .capa-livro {
+            display: flex;
+            justify-content: center;
+            margin: 40px 0;
+        }
+
+        .capa-simbolo {
+            width: 300px;
+            height: 450px;
+            background: linear-gradient(145deg, #8b0000, #cd5c5c);
+            border-radius: 20px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(255, 69, 0, 0.5);
+            border: 3px solid #ffd700;
+        }
+
+        .capa-simbolo::before {
+            content: '🔥';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 150px;
+            opacity: 0.3;
+            color: #ffd700;
+        }
+
+        .capa-simbolo::after {
+            content: 'IRON FLAME';
+            position: absolute;
+            bottom: 30px;
+            left: 0;
+            right: 0;
+            text-align: center;
+            font-size: 32px;
+            font-weight: bold;
+            color: #ffd700;
+            text-shadow: 2px 2px 4px #000;
+            letter-spacing: 3px;
+        }
+
+        .capa-simbolo span {
+            position: absolute;
+            top: 30px;
+            left: 0;
+            right: 0;
+            text-align: center;
+            font-size: 24px;
+            color: #ffd700;
+            font-style: italic;
+        }
+
+        /* Informações principais */
+        .info-principal {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 40px 0;
+            background: rgba(139, 0, 0, 0.3);
+            backdrop-filter: blur(5px);
+            border-radius: 30px;
+            padding: 30px;
+            border: 2px solid #ff4500;
+        }
+
+        .info-item {
+            text-align: center;
+            padding: 20px;
+            background: rgba(0,0,0,0.3);
+            border-radius: 15px;
+            border: 1px solid #ffa07a;
+        }
+
+        .info-item .icone {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .info-item .rotulo {
+            font-size: 1.1em;
+            color: #ffa07a;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .info-item .valor {
+            font-size: 1.8em;
+            font-weight: bold;
+            color: #ffd700;
+        }
+
+        /* Seções */
+        section {
+            background: rgba(70, 0, 0, 0.5);
+            backdrop-filter: blur(5px);
+            border-radius: 30px;
+            padding: 40px;
+            margin: 40px 0;
+            border: 1px solid #ff4500;
+        }
+
+        section h2 {
+            color: #ffd700;
+            font-size: 2.5em;
+            margin-bottom: 30px;
+            text-align: center;
+            text-shadow: 0 0 10px #ff4500;
+        }
+
+        /* Sinopse */
+        .sinopse-completa {
+            font-size: 1.2em;
+            text-align: justify;
+        }
+
+        .sinopse-completa p {
+            margin-bottom: 25px;
+        }
+
+        .destaque {
+            background: linear-gradient(145deg, #8b0000, #cd5c5c);
+            padding: 30px;
+            border-radius: 20px;
+            margin: 30px 0;
+            border-left: 5px solid #ffd700;
+            font-style: italic;
+        }
+
+        /* Personagens do Livro */
+        .personagens-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .personagem-card {
+            background: rgba(0,0,0,0.4);
+            border-radius: 20px;
+            padding: 25px;
+            border: 1px solid #ffa07a;
+            transition: all 0.3s ease;
+        }
+
+        .personagem-card:hover {
+            transform: translateY(-5px);
+            border-color: #ffd700;
+            box-shadow: 0 10px 30px rgba(255, 69, 0, 0.3);
+        }
+
+        .personagem-card h3 {
+            color: #ffd700;
+            font-size: 1.8em;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #ff4500;
+            padding-bottom: 10px;
+        }
+
+        .personagem-card .cargo {
+            color: #ffa07a;
+            font-size: 1.1em;
+            margin-bottom: 15px;
+            font-style: italic;
+        }
+
+        /* Citações */
+        .citacoes {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .citacao {
+            background: rgba(0,0,0,0.3);
+            padding: 25px;
+            border-radius: 20px;
+            border: 1px solid #ff4500;
+            font-style: italic;
+            position: relative;
+        }
+
+        .citacao::before {
+            content: '"';
+            font-size: 60px;
+            color: #ffd700;
+            opacity: 0.3;
+            position: absolute;
+            top: -10px;
+            left: 10px;
+        }
+
+        .citacao p {
+            font-size: 1.1em;
+            margin-bottom: 10px;
+        }
+
+        .citacao .autor {
+            color: #ffd700;
+            text-align: right;
+            font-weight: bold;
+        }
+
+        /* Badges */
+        .badge {
+            display: inline-block;
+            background: #ff4500;
+            color: #fff;
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-size: 1em;
+            font-weight: bold;
+            margin: 5px;
+            border: 1px solid #ffd700;
+        }
+
+        .badge-container {
+            margin: 20px 0;
+            text-align: center;
+        }
+
+        /* Curiosidades */
+        .curiosidades-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .curiosidade-item {
+            background: rgba(0,0,0,0.3);
+            padding: 20px;
+            border-radius: 15px;
+            border: 1px solid #ffa07a;
+        }
+
+        .curiosidade-item h4 {
+            color: #ffd700;
+            font-size: 1.3em;
+            margin-bottom: 10px;
+        }
+
+        /* Links */
+        .links-livros {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 40px 0;
+            flex-wrap: wrap;
+        }
+
+        .link-livro {
+            padding: 15px 30px;
+            background: transparent;
+            border: 2px solid #ffa07a;
+            color: #ffa07a;
+            text-decoration: none;
+            border-radius: 40px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .link-livro:hover {
+            background: #ffa07a;
+            color: #3a0b0b;
+            transform: scale(1.05);
+        }
+
+        .link-livro.destaque {
+            background: #ff4500;
+            border-color: #ffd700;
+            color: #fff;
+        }
+
+        /* Rodapé */
+        footer {
+            text-align: center;
+            padding: 30px;
+            margin-top: 50px;
+            border-top: 2px solid #ff4500;
+            color: #ffa07a;
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2.5em;
+            }
+            
+            header .subtitulo {
+                font-size: 1.3em;
+            }
+            
+            .capa-simbolo {
+                width: 250px;
+                height: 375px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>🔥 IRON FLAME 🔥</h1>
+            <p class="subtitulo">Chama de Ferro</p>
+            <p class="serie">Série O Empyriano (The Empyrean) - Livro 2</p>
+            <p style="margin-top: 20px; font-size: 1.2em;">Rebecca Yarros</p>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- Botão voltar -->
+        <a href="index.html" class="btn-voltar">← Voltar para página principal</a>
+
+        <!-- Capa simbólica -->
+        <div class="capa-livro">
+            <div class="capa-simbolo">
+                <span>Rebecca Yarros</span>
+            </div>
+        </div>
+
+        <!-- Navegação interna -->
+        <nav>
+            <a href="#sinopse">📖 Sinopse</a>
+            <a href="#personagens">🗡️ Personagens</a>
+            <a href="#citacoes">💬 Citações</a>
+            <a href="#curiosidades">✨ Curiosidades</a>
+        </nav>
+
+        <!-- Informações principais -->
+        <div class="info-principal">
+            <div class="info-item">
+                <span class="icone">📅</span>
+                <span class="rotulo">Lançamento</span>
+                <span class="valor">2023</span>
+            </div>
+            <div class="info-item">
+                <span class="icone">📖</span>
+                <span class="rotulo">Páginas</span>
+                <span class="valor">640</span>
+            </div>
+            <div class="info-item">
+                <span class="icone">⭐</span>
+                <span class="rotulo">Avaliação</span>
+                <span class="valor">4.6/5</span>
+            </div>
+            <div class="info-item">
+                <span class="icone">🏆</span>
+                <span class="rotulo">Best-seller</span>
+                <span class="valor">#1 NY Times</span>
+            </div>
+        </div>
+
+        <!-- Sinopse completa -->
+        <section id="sinopse">
+            <h2>📜 SINOPSE COMPLETA</h2>
+            
+            <div class="sinopse-completa">
+                <div class="destaque">
+                    <p style="font-size: 1.3em; text-align: center;">"O fogo queima mais intenso na escuridão."</p>
+                </div>
+
+                <p><strong>Nem todos sobrevivem ao segundo ano...</strong> Violet Sorrengail achou que sobreviver ao primeiro ano em Basgiath era o mais difícil que teria que enfrentar. Mas ela estava terrivelmente enganada. Agora que sabe a verdade sobre a guerra e os inimigos que Navarre realmente enfrenta, Violet descobre que as mentiras eram apenas o começo.</p>
+
+                <p>Após os eventos chocantes de Fourth Wing, Violet retorna para seu segundo ano no Colégio de Guerra de Basgiath carregando o peso de segredos que podem destruir tudo o que ela conhece. O problema é que revelar esses segredos pode custar sua vida e de todos que ama. Enquanto isso, Xaden luta contra as sombras que ameaçam consumi-lo, e o relacionamento dos dois é testado como nunca antes.</p>
+
+                <p>Com novos dragões, alianças perigosas e revelações sobre os venin que mudam tudo o que achavam saber, Violet precisa dominar poderes que nunca imaginou possuir. Mas o preço do conhecimento pode ser alto demais. Em Iron Flame, a chama que arde dentro dela pode ser sua maior força - ou sua ruína.</p>
+
+                <p><strong>O segundo ano em Basgiath é ainda mais mortal. Os dragões são mais selvagens. Os segredos são mais sombrios. E o amor de Violet e Xaden será testado até os limites.</strong></p>
+
+                <div class="badge-container">
+                    <span class="badge">🔥 Romance</span>
+                    <span class="badge">⚔️ Ação</span>
+                    <span class="badge">🐉 Dragões</span>
+                    <span class="badge">💔 Tragédia</span>
+                    <span class="badge">✨ Magia</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Personagens -->
+        <section id="personagens">
+            <h2>🗡️ PERSONAGENS PRINCIPAIS</h2>
+            
+            <div class="personagens-grid">
+                <div class="personagem-card">
+                    <h3>⚡ Violet Sorrengail</h3>
+                    <p class="cargo">Cavaleira de Dragões - Par de Tairn e Andarna</p>
+                    <p>Em Iron Flame, Violet está mais forte e determinada, mas também mais vulnerável. Ela descobre novos poderes e precisa aprender a controlá-los enquanto lida com revelações que abalam sua confiança em tudo o que aprendeu.</p>
+                </div>
+
+                <div class="personagem-card">
+                    <h3>🌑 Xaden Riorson</h3>
+                    <p class="cargo">Líder dos Filhos dos Rebeldes</p>
+                    <p>Xaden carrega o peso de segredos que podem destruir seu relacionamento com Violet. Suas sombras se tornam mais poderosas e perigosas, e ele luta para proteger aqueles que ama enquanto enfrenta inimigos do passado.</p>
+                </div>
+
+                <div class="personagem-card">
+                    <h3>🐉 Tairn</h3>
+                    <p class="cargo">Dragão Ancião - Par de Violet</p>
+                    <p>O poderoso dragão negro continua sendo o protetor de Violet, mas até ele guarda segredos sobre o passado que podem ser cruciais para a guerra contra os venin.</p>
+                </div>
+
+                <div class="personagem-card">
+                    <h3>🔥 Andarna</h3>
+                    <p class="cargo">Jovem Dragão - Par de Violet</p>
+                    <p>Andarna cresceu e seus poderes misteriosos começam a se manifestar. Ela pode ser a chave para derrotar os venin, mas desbloquear seu potencial pode ter um preço.</p>
+                </div>
+
+                <div class="personagem-card">
+                    <h3>⚔️ Dain Aetos</h3>
+                    <p class="cargo">Ex-Capitão da Ala dos Cavaleiros</p>
+                    <p>Após os eventos do primeiro livro, Dain busca redenção, mas suas escolhas anteriores têm consequências que afetam todos ao seu redor.</p>
+                </div>
+
+                <div class="personagem-card">
+                    <h3>🛡️ Lilith Sorrengail</h3>
+                    <p class="cargo">Comandante-Geral de Basgiath</p>
+                    <p>A mãe de Violet revela mais sobre seu passado e as razões por trás de suas decisões, mostrando que o amor por seus filhos sempre foi sua motivação, mesmo que de formas cruéis.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Citações -->
+        <section id="citacoes">
+            <h2>💬 CITAÇÕES MARCANTES</h2>
+            
+            <div class="citacoes">
+                <div class="citacao">
+                    <p>"O amor não é fraqueza. É a maior força que existe."</p>
+                    <p class="autor">— Violet Sorrengail</p>
+                </div>
+
+                <div class="citacao">
+                    <p>"Eu escolheria você em todas as vidas, em todos os mundos, em todas as realidades."</p>
+                    <p class="autor">— Xaden Riorson</p>
+                </div>
+
+                <div class="citacao">
+                    <p>"Às vezes, as maiores mentiras são contadas para proteger as pessoas que amamos."</p>
+                    <p class="autor">— Tairn</p>
+                </div>
+
+                <div class="citacao">
+                    <p>"O fogo pode queimar, mas também pode forjar algo mais forte."</p>
+                    <p class="autor">— Andarna</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Curiosidades -->
+        <section id="curiosidades">
+            <h2>✨ CURIOSIDADES SOBRE IRON FLAME</h2>
+            
+            <div class="curiosidades-grid">
+                <div class="curiosidade-item">
+                    <h4>📊 Números impressionantes</h4>
+                    <p>Iron Flame vendeu mais de 500.000 cópias na primeira semana de lançamento nos EUA.</p>
+                </div>
+
+                <div class="curiosidade-item">
+                    <h4>⏰ Tempo de escrita</h4>
+                    <p>Rebecca Yarros escreveu Iron Flame em apenas 6 meses, devido à demanda dos fãs após o sucesso de Fourth Wing.</p>
+                </div>
+
+                <div class="curiosidade-item">
+                    <h4>🐉 Novos dragões</h4>
+                    <p>O livro apresenta 7 novos dragões, cada um com personalidades e poderes únicos.</p>
+                </div>
+
+                <div class="curiosidade-item">
+                    <h4>📖 Capítulo bônus</h4>
+                    <p>Algumas edições especiais incluem capítulos do ponto de vista de Xaden.</p>
+                </div>
+
+                <div class="curiosidade-item">
+                    <h4>🎬 Adaptação</h4>
+                    <p>A Amazon já confirmou que a adaptação para TV incluirá Iron Flame na segunda temporada.</p>
+                </div>
+
+                <div class="curiosidade-item">
+                    <h4>🔮 Teorias</h4>
+                    <p>O livro gerou mais de 10.000 teorias nas redes sociais sobre o que acontecerá em Onyx Storm.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Conexão com os outros livros -->
+        <div style="background: rgba(0,0,0,0.5); border-radius: 30px; padding: 40px; margin: 40px 0; text-align: center; border: 2px solid #ff4500;">
+            <h3 style="color: #ffd700; font-size: 2em; margin-bottom: 20px;">📚 A SÉRIE COMPLETA</h3>
+            <p style="font-size: 1.2em; margin-bottom: 30px;">Iron Flame é o segundo volume da série O Empyriano. Conheça os outros livros:</p>
+            
+            <div class="links-livros">
+                <a href="quartaasa.html" class="link-livro">📕 Fourth Wing (Livro 1)</a>
+                <a href="tempestade.html" class="link-livro destaque">📙 Onyx Storm (Livro 3)</a>
+            </div>
+
+            <div style="margin-top: 30px; display: flex; justify-content: center; gap: 10px; flex-wrap: wrap;">
+                <span class="badge" style="background: #8b0000;">Primeiro livro: Fourth Wing</span>
+                <span class="badge" style="background: #8b0000;">Segundo livro: Iron Flame</span>
+                <span class="badge" style="background: #8b0000;">Terceiro livro: Onyx Storm (2025)</span>
+            </div>
+        </div>
+
+        <!-- Ordem de leitura -->
+        <div style="background: linear-gradient(145deg, #8b0000, #cd5c5c); border-radius: 30px; padding: 30px; margin: 40px 0;">
+            <h3 style="color: #ffd700; font-size: 2em; margin-bottom: 20px; text-align: center;">📖 ORDEM DE LEITURA RECOMENDADA</h3>
+            <div style="display: flex; justify-content: center; gap: 40px; flex-wrap: wrap;">
+                <div style="text-align: center;">
+                    <div style="background: #ffd700; color: #8b0000; width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 15px; font-weight: bold; font-size: 1.8em; border: 3px solid #fff;">1</div>
+                    <p style="font-size: 1.2em;"><a href="quartaasa.html" style="color: #fff; text-decoration: none;">Fourth Wing</a></p>
+                </div>
+                <div style="text-align: center;">
+                    <div style="background: #ffd700; color: #8b0000; width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 15px; font-weight: bold; font-size: 1.8em; border: 3px solid #fff;">2</div>
+                    <p style="font-size: 1.2em; font-weight: bold; color: #ffd700;">Iron Flame</p>
+                </div>
+                <div style="text-align: center;">
+                    <div style="background: #ffd700; color: #8b0000; width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 15px; font-weight: bold; font-size: 1.8em; border: 3px solid #fff;">3</div>
+                    <p style="font-size: 1.2em;"><a href="tempestade.html" style="color: #fff; text-decoration: none;">Onyx Storm</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>🔥 Iron Flame (Chama de Ferro) - Segundo livro da série O Empyriano (The Empyrean) 🔥</p>
+            <p style="margin-top: 10px;">© 2024 - Site dedicado aos fãs da série de Rebecca Yarros</p>
+            <p style="margin-top: 15px;">
+                <a href="index.html" style="color: #ffa07a;">Página inicial</a> | 
+                <a href="quartaasa.html" style="color: #ffa07a;">Fourth Wing</a> | 
+                <a href="tempestade.html" style="color: #ffa07a;">Onyx Storm</a>
+            </p>
+        </div>
+    </footer>
+</body>
+</html>

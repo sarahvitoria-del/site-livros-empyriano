@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quarta Asa · O livro de Rebecca Yarros</title>
+    <!-- Fonte elegante e geométrica para combinar com o tom épico -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <!-- Ícones (Font Awesome) para pequenos detalhes -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #0b0c10;
+            background-image: radial-gradient(circle at 10% 20%, #1e2a3a 0%, #030405 90%);
+            font-family: 'Inter', sans-serif;
+            color: #e0e6ed;
+            line-height: 1.5;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .site-container {
+            max-width: 1200px;
+            width: 100%;
+            padding: 2rem 1.5rem;
+        }
+
+        /* cabeçalho com temática de dragões / asas */
+        .hero {
+            text-align: center;
+            margin-bottom: 3rem;
+            border-bottom: 1px solid #2e3b4e;
+            padding-bottom: 2rem;
+            position: relative;
+        }
+
+        .hero::after {
+            content: "✦ ✦ ✦";
+            letter-spacing: 8px;
+            color: #a67c4e;
+            font-size: 1.2rem;
+            position: absolute;
+            bottom: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #0b0f14;
+            padding: 0 20px;
+        }
+
+        .titulo-principal {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 4.5rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 6px;
+            color: #f0e9dc;
+            text-shadow: 0 0 8px rgba(210, 180, 140, 0.6);
+            margin-bottom: 0.5rem;
+            line-height: 1.1;
+        }
+
+        .subtitulo-livro {
+            font-size: 1.8rem;
+            font-weight: 300;
+            color: #b8c7d9;
+            font-style: italic;
+            margin-bottom: 0.75rem;
+        }
+
+        .serie-badge {
+            display: inline-block;
+            background: #16212b;
+            border: 1px solid #7f5e3c;
+            color: #e9cbad;
+            font-weight: 500;
+            padding: 0.4rem 1.2rem;
+            border-radius: 40px;
+            font-size: 1rem;
+            letter-spacing: 1px;
+            margin-top: 1rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.7);
+        }
+
+        .serie-badge i {
+            margin-right: 8px;
+            color: #c69c6d;
+        }
+
+        /*卡片 com informações principais */
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .capa-simbolica {
+            background: linear-gradient(145deg, #10161d, #1c2530);
+            border-radius: 24px;
+            padding: 2rem;
+            border: 1px solid #3d4c5f;
+            box-shadow: 0 20px 30px -10px black;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        .emblema-dragao {
+            font-size: 5rem;
+            color: #af8c60;
+            filter: drop-shadow(0 0 10px #b87c3a);
+            margin-bottom: 1rem;
+        }
+
+        .citação-dragao {
+            font-size: 1.25rem;
+            font-style: italic;
+            color: #cfddee;
+            max-width: 300px;
+            margin: 1rem auto;
+            border-left: 3px solid #7f5e3c;
+            padding-left: 1.2rem;
+            text-align: left;
+        }
+
+        .detalhes-livro {
+            background: rgba(10, 15, 22, 0.7);
+            backdrop-filter: blur(4px);
+            border-radius: 24px;
+            padding: 2rem;
+            border: 1px solid #3e4e62;
+        }
+
+        .detalhes-livro h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.2rem;
+            font-weight: 600;
+            color: #eedcc7;
+            border-bottom: 2px dotted #5e6d7e;
+            padding-bottom: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .lista-info {
+            list-style: none;
+        }
+
+        .lista-info li {
+            display: flex;
+            gap: 1rem;
+            align-items: baseline;
+            margin-bottom: 1.2rem;
+            border-bottom: 1px dashed #2f3b48;
+            padding-bottom: 0.6rem;
+        }
+
+        .info-tag {
+            min-width: 110px;
+            font-weight: 600;
+            color: #cbaa84;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+        }
+
+        .info-valor {
+            font-weight: 400;
+            color: #d3deec;
+        }
+
+        /* sinopse e análise */
+        .sinopse-section {
+            background: #0f1722;
+            border-radius: 28px;
+            padding: 2.5rem;
+            margin: 3rem 0;
+            border: 1px solid #495e77;
+            box-shadow: inset 0 0 20px rgba(0,0,0,0.8), 0 10px 25px #0000004d;
+        }
+
+        .sinopse-section h3 {
+            font-size: 2rem;
+            font-family: 'Cormorant Garamond', serif;
+            color: #f1dcc9;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 1.5rem;
+        }
+
+        .sinopse-section p {
+            font-size: 1.15rem;
+            margin-bottom: 1.2rem;
+            color: #cdd9e9;
+        }
+
+        .mencao-dragao {
+            color: #b38b5b;
+            font-weight: 500;
+        }
+
+        .personagens {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.8rem;
+            justify-content: space-between;
+            margin: 3rem 0;
+        }
+
+        .card-personagem {
+            flex: 1 1 200px;
+            background: #131e28;
+            border-radius: 20px;
+            padding: 1.8rem 1.2rem;
+            border-top: 4px solid #916e44;
+            text-align: center;
+            transition: transform 0.2s;
+            box-shadow: 0 10px 18px #00000055;
+        }
+
+        .card-personagem:hover {
+            transform: translateY(-6px);
+            border-top-color: #d4a373;
+        }
+
+        .card-personagem i {
+            font-size: 2.8rem;
+            color: #bf9e78;
+            margin-bottom: 0.5rem;
+        }
+
+        .card-personagem h4 {
+            font-size: 1.6rem;
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 600;
+            color: #efdbc6;
+        }
+
+        .card-personagem p {
+            font-size: 0.95rem;
+            color: #adbbce;
+            margin-top: 8px;
+        }
+
+        /* citações em destaque */
+        .citacoes-quadro {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.5rem;
+            margin: 3rem 0;
+        }
+
+        .citacao-bloco {
+            background: #1a2532;
+            border-radius: 30px 10px 30px 10px;
+            padding: 1.8rem 1.5rem;
+            border: 1px solid #5b6f84;
+            position: relative;
+        }
+
+        .citacao-bloco i {
+            color: #7e5d3b;
+            font-size: 1.8rem;
+            opacity: 0.5;
+            margin-bottom: 0.2rem;
+        }
+
+        .citacao-texto {
+            font-size: 1.1rem;
+            font-style: italic;
+            font-weight: 400;
+            margin: 0.5rem 0 1rem;
+        }
+
+        .citacao-autor {
+            color: #b79470;
+            font-weight: 600;
+            text-align: right;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.85rem;
+        }
+
+        /* linha do tempo / livros da série */
+        .serie-livros {
+            background: #0c131c;
+            border-radius: 40px;
+            padding: 2rem 2rem 1.5rem;
+            border: 1px solid #3d4e63;
+            margin: 2.5rem 0;
+        }
+
+        .serie-livros h3 {
+            font-size: 2rem;
+            font-family: 'Cormorant Garamond', serif;
+            color: #edd9c1;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 1rem;
+        }
+
+        .livros-lista {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem 1.5rem;
+            justify-content: center;
+        }
+
+        .livro-item {
+            background: #1b2735;
+            padding: 0.6rem 1.5rem;
+            border-radius: 50px;
+            border: 1px solid #846b4c;
+            color: #d1dbe8;
+            font-weight: 500;
+        }
+
+        .livro-item.destaque {
+            background: #3a2e1f;
+            border-color: #cba16d;
+            color: #f2e0ca;
+            box-shadow: 0 0 12px #8b6e4b;
+        }
+
+        .livro-item i {
+            margin-right: 8px;
+            color: #b78d5a;
+        }
+
+        footer {
+            margin-top: 4rem;
+            text-align: center;
+            font-size: 0.95rem;
+            color: #8d9db0;
+            border-top: 1px solid #26323f;
+            padding-top: 2rem;
+        }
+
+        .disclaimer {
+            opacity: 0.7;
+            font-size: 0.9rem;
+            margin-top: 1rem;
+        }
+
+        @media (max-width: 700px) {
+            .titulo-principal { font-size: 3rem; }
+            .subtitulo-livro { font-size: 1.3rem; }
+            .info-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="site-container">
+        <!-- cabeçalho com a identidade do livro -->
+        <header class="hero">
+            <h1 class="titulo-principal">QUARTA ASA</h1>
+            <p class="subtitulo-livro">Fourth Wing · Livro 1 da série The Empyrean</p>
+            <span class="serie-badge"><i class="fas fa-dragon"></i> Rebecca Yarros · 2023</span>
+        </header>
+
+        <!-- seção de introdução com dados rápidos e "capa" conceitual -->
+        <div class="info-grid">
+            <div class="capa-simbolica">
+                <div class="emblema-dragao">
+                    <i class="fas fa-dragon"></i>
+                </div>
+                <h2 style="font-family: 'Cormorant Garamond'; color:#e9cfb2;">“Voe ou morra”</h2>
+                <div class="citação-dragao">
+                    "Os dragões não se ligam a covardes. E Violeta Sorrengail precisa sobreviver à Quarta Asa."
+                </div>
+                <div style="margin-top: 1rem; font-size:0.95rem; color:#acbfd4;">
+                    <i class="fas fa-feather-alt" style="color:#ab7e4c;"></i> Edição brasileira: Planeta Minotauro
+                </div>
+            </div>
+
+            <div class="detalhes-livro">
+                <h2><i class="fas fa-scroll" style="color:#b78d5a; margin-right: 10px;"></i>Informações da obra</h2>
+                <ul class="lista-info">
+                    <li><span class="info-tag"><i class="fas fa-calendar-alt"></i> Lançamento</span><span class="info-valor">Maio de 2023 (original)</span></li>
+                    <li><span class="info-tag"><i class="fas fa-globe"></i> Páginas</span><span class="info-valor">528 (ed. americana) · 560 (brasil)</span></li>
+                    <li><span class="info-tag"><i class="fas fa-tag"></i> Gênero</span><span class="info-valor">Fantasia romântica · High fantasy · New adult</span></li>
+                    <li><span class="info-tag"><i class="fas fa-crown"></i> Prêmios</span><span class="info-valor">Goodreads Choice Award 2023 (Melhor Romance)</span></li>
+                    <li><span class="info-tag"><i class="fas fa-dragon"></i>  Foco</span><span class="info-valor">Academia de cavaleiros de dragões · Segredos · Guerra</span></li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- sinopse principal e contexto -->
+        <section class="sinopse-section">
+            <h3><i class="fas fa-quote-left" style="color:#946b40;"></i> A história de Violeta Sorrengail</h3>
+            <p><span class="mencao-dragao">Violeta </span> sempre acreditou que entraria no Quadrante dos Escribas — uma vida tranquila entre livros e mapas. Mas sua mãe, a general comandante, ordena que ela se junte aos candidatos a cavaleiros de dragão no <strong>Quadrante dos Cavaleiros</strong>. O problema? Violeta é frágil, pequena e seu corpo não foi feito para a brutalidade da guerra.</p>
+            <p>Na <span class="mencao-dragao">Quarta Asa</span>, a taxa de mortalidade é altíssima: centenas de jovens morrem no treinamento — seja pelos próprios colegas, pelos obstáculos mortais ou pelos dragões, que decidem se queimam ou ligam-se a um humano. Para sobreviver, Violeta precisará de inteligência, astúcia e aliados improváveis, como o letal e enigmático Xaden Riorson, filho de um traidor.</p>
+            <p>Enquanto descobre que a guerra iminente é maior do que imaginava, Violeta percebe que os dragões guardam segredos ancestrais — e que sua ligação com eles pode mudar não só o seu destino, mas o de todo o reino de Navarre. <i class="fas fa-feather" style="color:#a17138;"></i></p>
+        </section>
+
+        <!-- Personagens principais (cards) -->
+        <h2 style="font-size:2.4rem; font-family:'Cormorant Garamond'; margin-top:2rem; display:flex; align-items:center; gap:8px;">
+            <i class="fas fa-users" style="color:#b68958;"></i>  Entre as asas dos dragões
+        </h2>
+        <div class="personagens">
+            <div class="card-personagem">
+                <i class="fas fa-female"></i>
+                <h4>Violeta Sorrengail</h4>
+                <p>Protagonista franzina mas de mente afiada. Filha da general, determinada a desafiar as probabilidades.</p>
+            </div>
+            <div class="card-personagem">
+                <i class="fas fa-male"></i>
+                <h4>Xaden Riorson</h4>
+                <p>Líder dos filhos dos traidores, extremamente poderoso. Sombrio e magnetizante. <em>Interesse amoroso</em>.</p>
+            </div>
+            <div class="card-personagem">
+                <i class="fas fa-dragon"></i>
+                <h4>Teine & Andarna</h4>
+                <p>Dragões de Violeta: um imponente azul-cobalto e uma jovem dragão de escamas douradas, cheia de mistérios.</p>
+            </div>
+            <div class="card-personagem">
+                <i class="fas fa-skull-crossbones"></i>
+                <h4>Jack Barlowe</h4>
+                <p>Principal antagonista entre os recrutas, cruel e sanguinário, fará de tudo para eliminar Violeta.</p>
+            </div>
+        </div>
+
+        <!-- Citações marcantes do livro -->
+        <div class="citacoes-quadro">
+            <div class="citacao-bloco">
+                <i class="fas fa-quote-right"></i>
+                <div class="citacao-texto">“Os dragões não fazem ligações com covardes. E nós não morremos com facilidade.”</div>
+                <div class="citacao-autor">— Violeta</div>
+            </div>
+            <div class="citacao-bloco">
+                <i class="fas fa-quote-right"></i>
+                <div class="citacao-texto">“Você vai ser a morte de mim, Violeta Sorrengail.”</div>
+                <div class="citacao-autor">— Xaden Riorson</div>
+            </div>
+            <div class="citacao-bloco">
+                <i class="fas fa-quote-right"></i>
+                <div class="citacao-texto">“A terra fumega com o sangue dos tolos que acham que podem controlar um dragão.”</div>
+                <div class="citacao-autor">— Provérbio de Navarre</div>
+            </div>
+        </div>
+
+        <!-- A série The Empyrean (todos os livros anunciados) -->
+        <div class="serie-livros">
+            <h3><i class="fas fa-book-open"></i> A Série The Empyrean</h3>
+            <div class="livros-lista">
+                <span class="livro-item destaque"><i class="fas fa-feather"></i> Quarta Asa (2023) · Livro 1</span>
+                <span class="livro-item"><i class="far fa-star"></i> Chama de Ferro (2024) · Livro 2</span>
+                <span class="livro-item"><i class="far fa-moon"></i> Livro 3 (previsto 2025)</span>
+                <span class="livro-item"><i class="far fa-sun"></i> Livro 4 (anunciado)</span>
+                <span class="livro-item"><i class="fas fa-dragon"></i> Livro 5 (planejado)</span>
+            </div>
+            <p style="margin-top: 2rem; color:#b6c9e2; font-size:1.05rem; text-align:center; border-top: 1px solid #2c3c4f; padding-top: 1.5rem;">
+                <i class="fas fa-crown" style="color:#c6a26b;"></i>  <strong>Quarta Asa</strong> deu início a uma das séries de fantasia mais vendidas da década, 
+                combinando romance intenso, dragões letais e um sistema de magia fascinante. 
+            </p>
+        </div>
+
+        <!-- menção extra sobre Rebecca Yarros -->
+        <div style="background: #17212b; border-radius: 20px; padding: 1.5rem; margin: 1.5rem 0; border-left: 8px solid #8f673d;">
+            <div style="display: flex; gap: 15px; align-items: center; flex-wrap: wrap;">
+                <i class="fas fa-pen-fancy" style="font-size:3rem; color:#ad7a4b;"></i>
+                <div>
+                    <h4 style="font-size:1.6rem; font-family:'Cormorant Garamond'; color:#ebd3b8;">Rebecca Yarros</h4>
+                    <p style="max-width: 800px;">Autora best-seller do New York Times, conhecida por seus romances contemporâneos e agora fenômeno na fantasia. 
+                    <strong>Quarta Asa</strong> é sua estreia no gênero e já conquistou milhões de leitores. A adaptação para a TV está em desenvolvimento pela Amazon/MGM.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- footer / dedicatória -->
+        <footer>
+            <p><i class="fas fa-dragon"></i>   “Quarta Asa” (Fourth Wing) – O primeiro voo na série The Empyrean   <i class="fas fa-dragon"></i></p>
+            <p class="disclaimer">Site não oficial, criado por fãs para celebrar a obra de Rebecca Yarros.  Conteúdo exclusivo sobre o livro.</p>
+        </footer>
+    </div>
+</body>
+</html>

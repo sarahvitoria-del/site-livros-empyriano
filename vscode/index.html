@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Série O Empyriano (The Empyrean)</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a0b2e 0%, #2d1a44 100%);
+            color: #e0d5f0;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Cabeçalho */
+        header {
+            text-align: center;
+            padding: 60px 0;
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100"><rect width="100" height="100" fill="%2330184a"/><circle cx="50" cy="30" r="15" fill="%23ffd966" opacity="0.3"/><circle cx="30" cy="60" r="10" fill="%23b583df" opacity="0.3"/><circle cx="70" cy="70" r="12" fill="%239f7aea" opacity="0.3"/></svg>');
+            background-size: cover;
+            border-bottom: 3px solid #b583df;
+            border-radius: 0 0 50px 50px;
+            margin-bottom: 40px;
+        }
+
+        header h1 {
+            font-size: 3.5em;
+            text-shadow: 0 0 15px #b583df;
+            color: #ffd966;
+            letter-spacing: 3px;
+        }
+
+        header p {
+            font-size: 1.3em;
+            color: #d4c2e8;
+            font-style: italic;
+        }
+
+        /* Navegação */
+        nav {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: #ffd966;
+            text-decoration: none;
+            font-size: 1.2em;
+            padding: 10px 20px;
+            border: 2px solid #b583df;
+            border-radius: 30px;
+            transition: all 0.3s ease;
+        }
+
+        nav a:hover {
+            background: #b583df;
+            color: #1a0b2e;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 20px rgba(181, 131, 223, 0.4);
+        }
+
+        /* Cards dos livros */
+        .livros-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin: 50px 0;
+        }
+
+        .livro-card {
+            background: rgba(42, 24, 66, 0.8);
+            backdrop-filter: blur(5px);
+            border: 1px solid #b583df;
+            border-radius: 20px;
+            padding: 25px;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .livro-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, #ffd966, #b583df);
+        }
+
+        .livro-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(181, 131, 223, 0.3);
+            border-color: #ffd966;
+        }
+
+        .livro-card h2 {
+            color: #ffd966;
+            font-size: 1.8em;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .livro-info {
+            margin: 20px 0;
+            padding: 10px;
+            background: rgba(0,0,0,0.3);
+            border-radius: 10px;
+            font-size: 0.95em;
+        }
+
+        .livro-info p {
+            margin: 8px 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .livro-info i {
+            color: #ffd966;
+            width: 20px;
+        }
+
+        .livro-descricao {
+            text-align: justify;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px dashed #b583df;
+        }
+
+        .saiba-mais {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 8px 20px;
+            background: transparent;
+            border: 2px solid #ffd966;
+            color: #ffd966;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .saiba-mais:hover {
+            background: #ffd966;
+            color: #1a0b2e;
+        }
+
+        /* Sinopse completa */
+        .sinopse-section {
+            background: rgba(42, 24, 66, 0.6);
+            backdrop-filter: blur(5px);
+            border-radius: 30px;
+            padding: 40px;
+            margin: 40px 0;
+            border: 1px solid #b583df;
+        }
+
+        .sinopse-section h2 {
+            color: #ffd966;
+            font-size: 2.2em;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .sinopse-livro {
+            margin-bottom: 40px;
+        }
+
+        .sinopse-livro h3 {
+            color: #ffd966;
+            font-size: 1.8em;
+            margin-bottom: 15px;
+            border-left: 5px solid #b583df;
+            padding-left: 20px;
+        }
+
+        .sinopse-livro p {
+            margin-bottom: 20px;
+            font-size: 1.1em;
+        }
+
+        /* Personagens */
+        .personagens-section {
+            background: linear-gradient(145deg, #2a1842, #1e1233);
+            border-radius: 30px;
+            padding: 40px;
+            margin: 40px 0;
+        }
+
+        .personagens-section h2 {
+            color: #ffd966;
+            font-size: 2.2em;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .personagens-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+        }
+
+        .personagem-item {
+            background: rgba(0,0,0,0.3);
+            border-radius: 15px;
+            padding: 20px;
+            border: 1px solid #b583df;
+            transition: all 0.3s ease;
+        }
+
+        .personagem-item:hover {
+            border-color: #ffd966;
+            transform: scale(1.02);
+        }
+
+        .personagem-item h3 {
+            color: #ffd966;
+            font-size: 1.4em;
+            margin-bottom: 10px;
+        }
+
+        .personagem-item p {
+            color: #d4c2e8;
+            font-size: 0.95em;
+        }
+
+        /* Estilo para imagem */
+        .imagem-destaque {
+            margin: 40px 0;
+            text-align: center;
+        }
+
+        .imagem-destaque img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 20px;
+            border: 3px solid #b583df;
+            box-shadow: 0 10px 30px rgba(181, 131, 223, 0.5);
+            transition: all 0.3s ease;
+        }
+
+        .imagem-destaque img:hover {
+            transform: scale(1.02);
+            border-color: #ffd966;
+            box-shadow: 0 15px 40px rgba(255, 217, 102, 0.3);
+        }
+
+        .imagem-legenda {
+            margin-top: 10px;
+            color: #d4c2e8;
+            font-style: italic;
+            font-size: 0.9em;
+        }
+
+        .imagem-card {
+            background: rgba(42, 24, 66, 0.8);
+            border-radius: 30px;
+            padding: 30px;
+            margin: 40px 0;
+            border: 1px solid #b583df;
+            text-align: center;
+        }
+
+        .imagem-card img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 15px;
+            border: 2px solid #ffd966;
+        }
+
+        /* Rodapé */
+        footer {
+            text-align: center;
+            padding: 30px;
+            margin-top: 50px;
+            border-top: 1px solid #b583df;
+            color: #a88fc7;
+        }
+
+        .badge {
+            display: inline-block;
+            background: #b583df;
+            color: #1a0b2e;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            font-weight: bold;
+            margin: 5px;
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2.5em;
+            }
+            
+            nav {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            nav a {
+                width: 200px;
+                text-align: center;
+            }
+            
+            .livros-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>⚔️ O Empyriano ⚔️</h1>
+            <p>The Empyrean - A série que vai dominar seu coração</p>
+            <p style="font-size: 1em; margin-top: 15px;">Rebecca Yarros</p>
+        </div>
+    </header>
+
+    <div class="container">
+        <nav>
+            <a href="#livros">📚 Livros</a>
+            <a href="#sinopse">📖 Sinopses</a>
+            <a href="#personagens">🗡️ Personagens</a>
+            <a href="#imagem">🎨 Arte da Série</a>
+        </nav>
+
+        <!-- IMAGEM ADICIONADA - Seção de destaque -->
+        <div id="imagem" class="imagem-destaque">
+            <h2 style="color: #ffd966; font-size: 2.2em; text-align: center; margin-bottom: 30px;">🎨 CAPA DOS LIVROS</h2>
+            <img src="iagem/Serie-o-O-Empyriano%20(1).jpg" alt="Arte da série O Empyriano - The Empyrean" onerror="this.onerror=null; this.src='https://via.placeholder.com/800x400?text=Imagem+da+Série+O+Empyriano'; this.style.maxWidth='100%';">
+            <p class="imagem-legenda">Arte conceitual da série O Empyriano (The Empyrean) - Os dragões de Navarre</p>
+        </div>
+
+        <!-- Seção dos Livros em Cards -->
+        <section id="livros">
+            <h2 style="color: #ffd966; font-size: 2.5em; text-align: center; margin-bottom: 20px;">⚔️ OS TRÊS LIVROS ⚔️</h2>
+            <div class="livros-grid">
+                <div class="livro-card" onclick="window.location.href='quartaasa.html'">
+                    <h2>📕 Fourth Wing</h2>
+                    <div class="livro-info">
+                        <p><i>📅</i> Lançamento: 2023</p>
+                        <p><i>📖</i> Páginas: 528</p>
+                        <p><i>⭐</i> Avaliação: 4.7/5</p>
+                    </div>
+                    <div class="livro-descricao">
+                        <p><strong>"O voo começa aqui."</strong></p>
+                        <p>Violet Sorrengail sempre acreditou que entraria para a Quadrante dos Escribas, mas sua mãe, a comandante-geral, ordena que ela se junte aos Cavaleiros de Dragões.</p>
+                        <span class="saiba-mais">📖 Ler mais sobre Fourth Wing</span>
+                    </div>
+                </div>
+
+                <div class="livro-card" onclick="window.location.href='chamadeferro.html'">
+                    <h2>📘 Iron Flame</h2>
+                    <div class="livro-info">
+                        <p><i>📅</i> Lançamento: 2023</p>
+                        <p><i>📖</i> Páginas: 640</p>
+                        <p><i>⭐</i> Avaliação: 4.6/5</p>
+                    </div>
+                    <div class="livro-descricao">
+                        <p><strong>"O fogo queima mais intenso na escuridão."</strong></p>
+                        <p>Violet descobriu que tudo o que sabia sobre a guerra era mentira. Agora, com Xaden ao seu lado, ela precisa desvendar os segredos de Basgiath.</p>
+                        <span class="saiba-mais">📖 Ler mais sobre Iron Flame</span>
+                    </div>
+                </div>
+
+                <div class="livro-card" onclick="window.location.href='tempestade.html'">
+                    <h2>📙 Onyx Storm</h2>
+                    <div class="livro-info">
+                        <p><i>📅</i> Lançamento: 2025</p>
+                        <p><i>📖</i> Páginas: Previsto 700+</p>
+                        <p><i>⭐</i> Aguardado</p>
+                    </div>
+                    <div class="livro-descricao">
+                        <p><strong>"A tempestade está chegando."</strong></p>
+                        <p>O terceiro livro da série promete levar Violet e Xaden além das fronteiras de Navarre, em busca de aliados e respostas.</p>
+                        <span class="saiba-mais">📖 Ler mais sobre Onyx Storm</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- IMAGEM ADICIONADA - Segunda aparição (em card temático) -->
+        <div class="imagem-card">
+            <h3 style="color: #ffd966; font-size: 1.8em; margin-bottom: 20px;">🐉 O MUNDO DE O EMPYRIANO</h3>
+            <img src="iagem/Serie-o-O-Empyriano%20(1).jpg" alt="Mundo de O Empyriano" onerror="this.onerror=null; this.src='https://via.placeholder.com/600x300?text=Imagem+da+Série'; this.style.maxWidth='100%;'">
+            <p style="margin-top: 20px; color: #d4c2e8;">Conheça o universo mágico de Basgiath, seus dragões e cavaleiros.</p>
+        </div>
+
+        <!-- Sinopses Completas -->
+        <section id="sinopse" class="sinopse-section">
+            <h2>📜 SINOPSE COMPLETA DOS LIVROS</h2>
+            
+            <div class="sinopse-livro">
+                <h3>⚔️ Fourth Wing (2023) - <a href="quartaasa.html" style="color: #ffd966; text-decoration: none;">🔗 Página dedicada</a></h3>
+                <p>Violet Sorrengail, de 20 anos, sempre se preparou para uma vida tranquila entre os escribas, cercada por livros e conhecimento. No entanto, sua mãe, a comandante-geral Lilith Sorrengail, tem outros planos: Violet deve se juntar aos Cavaleiros de Dragões, a elite guerreira de Navarre.</p>
+                <p>Em Basgiath War College, Violet descobre que entrar para a Quadrante dos Cavaleiros é praticamente uma sentença de morte - de cada três candidatos, apenas um sobrevive ao ano letivo. Para piorar, ela tem um corpo frágil que a coloca em desvantagem contra os guerreiros mais fortes e cruéis. Mas Violet tem uma arma secreta: sua inteligência afiada e uma determinação inabalável.</p>
+                <span class="badge">Dragões</span>
+                <span class="badge">Romance</span>
+                <span class="badge">Ação</span>
+            </div>
+
+            <div class="sinopse-livro">
+                <h3>🔥 Iron Flame (2023) - <a href="chamadeferro.html" style="color: #ffd966; text-decoration: none;">🔗 Página dedicada</a></h3>
+                <p>Após sobreviver ao primeiro ano em Basgiath, Violet pensava que o pior havia passado. Mas ela estava enganada. Agora, ela sabe que tudo o que aprendeu sobre a guerra era mentira - os inimigos não são quem parecem, e as alianças são mais frágeis do que imaginava.</p>
+                <p>Com Xaden ao seu lado, Violet mergulha em segredos que podem destruir Navarre. Enquanto dragões antigos despertam e novas ameaças surgem, ela precisa dominar poderes que nunca imaginou possuir. Mas o preço do conhecimento pode ser alto demais.</p>
+                <span class="badge">Revelações</span>
+                <span class="badge">Alianças</span>
+                <span class="badge">Traição</span>
+            </div>
+
+            <div class="sinopse-livro">
+                <h3>🌑 Onyx Storm (2025) - <a href="tempestade.html" style="color: #ffd966; text-decoration: none;">🔗 Página dedicada</a></h3>
+                <p>O tão aguardado terceiro volume da série promete levar Violet e Xaden além das fronteiras de Navarre. Após os eventos devastadores de Iron Flame, a guerra contra os venin se intensifica e segredos milenares vêm à tona.</p>
+                <p>Em Onyx Storm, Violet embarca em uma jornada perigosa em busca de aliados e respostas sobre a verdadeira origem da magia e dos dragões. Enquanto isso, Xaden luta para controlar as sombras que ameaçam consumi-lo, e o relacionamento dos dois é testado como nunca antes.</p>
+                <span class="badge">Novos Horizontes</span>
+                <span class="badge">Batalha Final</span>
+                <span class="badge">Dragões Lendários</span>
+                <p style="margin-top: 15px; font-style: italic; color: #b583df;">* Livro previsto para lançamento em 2025 - Mais informações em breve</p>
+            </div>
+        </section>
+
+        <!-- Personagens Principais -->
+        <section id="personagens" class="personagens-section">
+            <h2>🗡️ PERSONAGENS PRINCIPAIS</h2>
+            <div class="personagens-grid">
+                <div class="personagem-item">
+                    <h3>⚡ Violet Sorrengail</h3>
+                    <p>A protagonista da série. Frágil fisicamente mas extremamente inteligente, Violet desafia todas as expectativas ao se tornar uma Cavaleira de Dragões. Seu dragão é Tairn, um dos mais poderosos de Navarre.</p>
+                </div>
+                <div class="personagem-item">
+                    <h3>🌑 Xaden Riorson</h3>
+                    <p>O interesse amoroso de Violet, líder dos filhos de rebeldes e um dos cavaleiros mais poderosos de sua geração. Comandante da ala dos rebeldes, esconde segredos profundos sobre seu passado e seu dragão, Sgaeyl.</p>
+                </div>
+                <div class="personagem-item">
+                    <h3>🐉 Tairn</h3>
+                    <p>O dragão de Violet, um dos anciões de sua espécie. Preto como a noite, Tairn é conhecido por sua sabedoria e poder incomparável. Já perdeu dois cavaleiros anteriores e é extremamente protetor com Violet.</p>
+                </div>
+                <div class="personagem-item">
+                    <h3>⚔️ Dain Aetos</h3>
+                    <p>Melhor amigo de infância de Violet e filho do Comandante Aetos. Capitão da ala dos Cavaleiros, tem sentimentos não correspondidos por Violet e um conflito constante entre lealdade e dever.</p>
+                </div>
+                <div class="personagem-item">
+                    <h3>🔥 Andarna</h3>
+                    <p>Uma jovem dragão que desafia todas as expectativas ao escolher Violet como cavaleira. Pequena para os padrões dos dragões, mas com um poder misterioso que pode ser a chave para a sobrevivência de todos.</p>
+                </div>
+                <div class="personagem-item">
+                    <h3>🛡️ Lilith Sorrengail</h3>
+                    <p>Mãe de Violet e Comandante-Geral de Basgiath. Uma mulher implacável que coloca o dever acima de tudo, mas cujas ações escondem um amor feroz por seus filhos.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Informações Adicionais -->
+        <div style="background: rgba(0,0,0,0.3); border-radius: 20px; padding: 30px; margin: 40px 0; text-align: center;">
+            <h3 style="color: #ffd966; font-size: 1.8em; margin-bottom: 20px;">📚 SOBRE A SÉRIE</h3>
+            <p style="font-size: 1.1em; max-width: 800px; margin: 0 auto;">A série "O Empyriano" (The Empyrean) é uma fantasia épica escrita por Rebecca Yarros que combina dragões, magia, romance e guerra em um universo ricamente construído. Com uma protagonista forte e complexa, relacionamentos intensos e reviravoltas de tirar o fôlego, a série conquistou milhões de leitores ao redor do mundo.</p>
+            <p style="margin-top: 30px;">
+                <span class="badge">📖 3 livros publicados/previstos</span>
+                <span class="badge">🌎 Traduzido para 30+ idiomas</span>
+                <span class="badge">🎬 Adaptação para TV em desenvolvimento</span>
+            </p>
+        </div>
+
+        <!-- Ordem de Leitura -->
+        <div style="background: linear-gradient(145deg, #30184a, #1f1235); border-radius: 20px; padding: 30px; margin: 40px 0;">
+            <h3 style="color: #ffd966; font-size: 1.8em; margin-bottom: 20px; text-align: center;">📖 ORDEM DE LEITURA</h3>
+            <div style="display: flex; justify-content: center; gap: 30px; flex-wrap: wrap;">
+                <div style="text-align: center;">
+                    <div style="background: #b583df; color: #1a0b2e; width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 10px; font-weight: bold; font-size: 1.5em;">1</div>
+                    <p><a href="quartaasa.html" style="color: #ffd966; text-decoration: none;">Fourth Wing</a></p>
+                </div>
+                <div style="text-align: center;">
+                    <div style="background: #b583df; color: #1a0b2e; width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 10px; font-weight: bold; font-size: 1.5em;">2</div>
+                    <p><a href="chamadeferro.html" style="color: #ffd966; text-decoration: none;">Iron Flame</a></p>
+                </div>
+                <div style="text-align: center;">
+                    <div style="background: #b583df; color: #1a0b2e; width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 10px; font-weight: bold; font-size: 1.5em;">3</div>
+                    <p><a href="tempestade.html" style="color: #ffd966; text-decoration: none;">Onyx Storm</a></p>
+                </div>
+            </div>
+            <p style="text-align: center; margin-top: 20px; color: #d4c2e8;">A série está prevista para ter 5 livros no total, com Onyx Storm sendo o terceiro volume.</p>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>⚡ Site dedicado à série "O Empyriano" (The Empyrean) de Rebecca Yarros ⚡</p>
+            <p style="margin-top: 10px;">© 2024 - Todos os direitos reservados aos fãs da série</p>
+            <p style="margin-top: 15px; font-size: 0.9em;">Explore cada livro: 
+                <a href="quartaasa.html" style="color: #ffd966;">Fourth Wing</a> | 
+                <a href="chamadeferro.html" style="color: #ffd966;">Iron Flame</a> | 
+                <a href="tempestade.html" style="color: #ffd966;">Onyx Storm</a>
+            </p>
+            <p style="margin-top: 10px; font-size: 0.8em;">Arte: "Serie-o-O-Empyriano (1).jpg"</p>
+        </div>
+    </footer>
+</body>
+</html>
